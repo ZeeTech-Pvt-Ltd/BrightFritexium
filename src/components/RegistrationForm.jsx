@@ -166,6 +166,9 @@ export default function RegistrationForm({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           offerName: SITE.offerName,
+          // The page the form was submitted from (e.g. the homepage URL or
+          // /contact-us) - the receiving side uses it to track the source.
+          offerWebsite: window.location.href,
           firstName: data.firstName.trim(),
           lastName: data.lastName.trim(),
           email: data.email.trim(),
